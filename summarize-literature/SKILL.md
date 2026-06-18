@@ -107,16 +107,16 @@ Use `assets/knowledge-card-template.md` when a note contains reusable methodolog
 - `assets/literature-note-template.md`: complete Markdown note template.
 - `assets/knowledge-card-template.md`: reusable knowledge-card template.
 - `assets/project-literature-map-template.md`: project-to-literature mapping template.
-- `scripts/extract_pdf_text.py`: run markitdown against one PDF and write a text file.
+- `scripts/extract_pdf_text.py`: run MarkItDown against one PDF and write a text file.
 - `scripts/audit_literature_library.py`: report missing PDFs, notes without PDF links, and orphan PDFs; read-only by default.
 - `scripts/rebuild_literature_index.py`: generate a categorized Markdown index; preview by default and write only with `--write`.
 
 ## Script Usage
 
 ```powershell
-python scripts\extract_pdf_text.py "F:\文献库\故障诊断\paper.pdf" -o "<scratch-dir>\paper.txt" --overwrite
+python scripts\extract_pdf_text.py "F:\文献库\故障诊断\paper.pdf" -o "<scratch-dir>\paper.txt"
 python scripts\audit_literature_library.py --notes-root "F:\ObsidianVault\07-参考\文献" --pdf-root "F:\文献库"
-python scripts\rebuild_literature_index.py --notes-root "F:\ObsidianVault\07-参考\文献" --write
+python scripts\rebuild_literature_index.py --notes-root "F:\ObsidianVault\07-参考\文献"
 ```
 
-For batch scripts, first run without write flags and show the user the preview/report.
+For batch scripts, first run without write flags and show the user the preview/report. Use `--overwrite` or `--write` only after explicit user confirmation.

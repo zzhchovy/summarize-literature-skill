@@ -37,6 +37,7 @@ The skill follows Codex Skill best practices:
 - Long methodology is stored in `references/`.
 - Reusable note templates live in `assets/`.
 - Repeatable and fragile operations are implemented as scripts.
+- A minimal example library and smoke test make the workflow easy to verify after cloning.
 
 ## Repository Structure
 
@@ -45,6 +46,10 @@ summarize-literature-skill/
 ├── README.md
 ├── LICENSE
 ├── requirements.txt
+├── examples/
+│   └── minimal-library/
+├── tests/
+│   └── smoke_test.py
 └── summarize-literature/
     ├── SKILL.md
     ├── agents/
@@ -66,7 +71,7 @@ summarize-literature-skill/
 Clone this repository and copy the skill folder into your Codex skills directory:
 
 ```powershell
-git clone https://github.com/<your-name>/summarize-literature-skill.git
+git clone https://github.com/zzhchovy/summarize-literature-skill.git
 Copy-Item -Recurse .\summarize-literature-skill\summarize-literature "$env:USERPROFILE\.codex\skills\"
 ```
 
@@ -76,7 +81,13 @@ Install optional Python dependencies for PDF text extraction:
 pip install -r requirements.txt
 ```
 
-`markitdown` is only required for PDF text extraction. The audit and index scripts use the Python standard library.
+`markitdown[pdf]` is only required for PDF text extraction. The audit and index scripts use the Python standard library.
+
+Run the smoke test:
+
+```powershell
+python tests\smoke_test.py
+```
 
 ## Example Library Layout
 
@@ -127,6 +138,8 @@ Extract one PDF to text:
 python summarize-literature\scripts\extract_pdf_text.py "F:\文献库\_orphans\paper.pdf" -o "<scratch-dir>\paper.txt"
 ```
 
+If the output file already exists, this command stops by default. Add `--overwrite` only after checking the existing file.
+
 Audit notes and PDFs without modifying files:
 
 ```powershell
@@ -174,6 +187,7 @@ Requires explicit user confirmation:
 - Modify an existing `confirmed` note.
 - Clean `_orphans` or `_trash_mds`.
 - Write a rebuilt index with `--write`.
+- Overwrite an extracted text file with `--overwrite`.
 
 PDFs must not be uploaded to external services unless the user explicitly approves that exact action.
 
