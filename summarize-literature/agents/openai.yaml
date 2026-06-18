@@ -1,0 +1,4 @@
+interface:
+  display_name: "Literature Summary"
+  short_description: "Organize papers into notes and indexes"
+  default_prompt: "Use $summarize-literature to organize this PDF into a structured literature note."
